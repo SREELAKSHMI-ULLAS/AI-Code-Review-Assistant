@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Code Review Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">⌘</span><div><strong>ReviewPilot</strong><small>AI Code Review Assistant</small></div></div>
+  <span class="status"><i></i> API connected</span>
+</header>
+<main class="layout">
+  <section class="intro">
+    <div class="eyebrow">HYBRID CODE INTELLIGENCE</div>
+    <h1>Ship cleaner code.<br><span>Catch issues earlier.</span></h1>
+    <p>Review Python code with static analysis, security checks and optional AI-powered explanations.</p>
+  </section>
+  <section class="workspace">
+    <div class="editor-panel panel">
+      <div class="panel-head"><div><strong>Code input</strong><small>Paste code or upload a .py file</small></div><label class="upload">Upload file<input id="fileInput" type="file" accept=".py"></label></div>
+      <div class="filename"><span>PYTHON</span><input id="filename" value="submitted_code.py" aria-label="Filename"></div>
+      <textarea id="code" spellcheck="false" placeholder="Paste your Python code here...">def divide(a, b):
+    try:
+        return a / b
+    except:
+        return None
+
+def run(user_input):
+    result = eval(user_input)
+    if result == None:
+        print("No result")
+    return result
+</textarea>
+      <div class="editor-actions">
+        <label class="toggle"><input id="useAI" type="checkbox" checked><span>Include AI review (if configured)</span></label>
+        <button id="reviewBtn" class="primary">✦ Analyze code</button>
+      </div>
+      <p class="hint">Your code is analyzed, not executed. Avoid submitting secrets, API keys or private code.</p>
+    </div>
+    <div class="results panel">
+      <div class="panel-head"><div><strong>Review results</strong><small id="resultSubtitle">Your analysis will appear here</small></div><button id="downloadBtn" class="secondary" disabled>↓ Report</button></div>
+      <div id="empty" class="empty"><div class="empty-icon">⌕</div><strong>Ready when you are</strong><p>Run an analysis to see detected issues and improvement suggestions.</p></div>
+      <div id="resultsContent" hidden>
+        <div class="score-row"><div><small>CODE HEALTH SCORE</small><div class="score"><b id="score">—</b><span>/ 100</span></div></div><p id="summary"></p></div>
+        <div id="aiBox" class="ai-box" hidden><strong>✦ AI review</strong><div id="aiText"></div></div>
+        <div class="finding-heading"><strong>Findings</strong><span id="findingCount">0 issues</span></div>
+        <div id="findings"></div>
+      </div>
+    </div>
+  </section>
+  <footer>Built with FastAPI · Python AST · Ruff · Bandit · Optional LLM</footer>
+</main>
+<script src="/static/script.js"></script>
+</body></html>
